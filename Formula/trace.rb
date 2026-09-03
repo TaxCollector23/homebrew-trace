@@ -1,50 +1,50 @@
 # Trace Homebrew formula.
 #
-# Installs the `trace` binary from GitHub Releases.
+# Installs the `trc` binary from GitHub Releases.
 # Homebrew only evaluates the block for the current platform, so each platform's
 # sha256 is independent.
 class Trace < Formula
   desc "The trust layer for autonomous software engineering"
   homepage "https://github.com/TaxCollector23/trace"
-  version "1.2.0"
+  version "1.3.4"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/TaxCollector23/trace/releases/download/v1.2.0/trace-macos-arm64"
-      sha256 "986a6fa5f8ce69431b351cf11c9dda783c7727422fc238a37122238cb20353c6"
+      url "https://github.com/TaxCollector23/trace/releases/download/v1.3.4/trace-macos-arm64"
+      sha256 "12f68411c599bf7717a942f7c5b68b3b10eb122af25a35aaed5730bdd3a22079"
     end
     on_intel do
-      url "https://github.com/TaxCollector23/trace/releases/download/v1.2.0/trace-macos-x64"
-      sha256 "8f7689ba7a2e9dfc305d5731d686a27e32d5f3876d46dfdde4b4df2044fe9a89"
+      url "https://github.com/TaxCollector23/trace/releases/download/v1.3.4/trace-macos-x64"
+      sha256 "780be79fbcb1b4d1d1bc3d952c299f490d894382d36c072026fb32a75b8df3b4"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/TaxCollector23/trace/releases/download/v1.2.0/trace-linux-arm64"
-      sha256 "083d0a6dd6e7dbbc55c7622ed4c74dd456e9cd6f8def5c00805d1d0ab166380e"
+      url "https://github.com/TaxCollector23/trace/releases/download/v1.3.4/trace-linux-arm64"
+      sha256 "73ee2d8fc20af0f24ea058b690a4442b8c404b3d3f16e23873d170fc2d62f2a1"
     end
     on_intel do
-      url "https://github.com/TaxCollector23/trace/releases/download/v1.2.0/trace-linux-x64"
-      sha256 "ee96c975a7fb886a5901eeecdce4962e656aad412ccfb3c3c000c8d8f41c4e7b"
+      url "https://github.com/TaxCollector23/trace/releases/download/v1.3.4/trace-linux-x64"
+      sha256 "c34f84f67d33f5e42e95c8df0e831a28897c0623736767b82dea1b1da05f14ea"
     end
   end
 
   def install
-    # The downloaded artifact is the bare binary; install it as `trace`.
+    # The downloaded artifact is the bare binary; install it as `trc`.
     binary = Dir["*"].first
-    bin.install binary => "trace"
+    bin.install binary => "trc"
   end
 
   def caveats
     <<~EOS
       Start the local dashboard with:
-        trace dashboard
+        trc dashboard
     EOS
   end
 
   test do
-    assert_match "Trace 1.2", shell_output("#{bin}/trace --version")
+    assert_match "Trace 1.3.4", shell_output("#{bin}/trc --version")
   end
 end
